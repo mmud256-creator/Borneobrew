@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BorneoBrew — kenali dan pesan kopi lokal pilihan dari Kalimantan.">
+  <title>BorneoBrew | Kopi Lokal, Cerita Borneo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--coffee:#593923;--deep:#2d211a;--cream:#f7f2e9;--paper:#fffdf9;--tan:#c69b6d;--muted:#75695f;--line:#e9dfd2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--deep);font-family:"DM Sans",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.container{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#fffdf9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:"Playfair Display",serif;font-size:1.55rem;font-weight:800;color:var(--coffee);letter-spacing:.2px}.brand span{color:var(--tan)}
+    .nav-links{display:flex;gap:27px;align-items:center;font-size:.94rem;font-weight:600}.nav-links a:hover{color:#a16c3d}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;background:var(--coffee);color:white;font-weight:700;border:1px solid var(--coffee);transition:.2s;cursor:pointer}.btn:hover{background:#3f291b;transform:translateY(-2px)}.btn-outline{background:transparent;color:var(--coffee)}.btn-outline:hover{color:white}
+    .menu-btn{display:none;border:0;background:none;font-size:1.6rem;color:var(--coffee)}
+    .hero{background:linear-gradient(90deg,rgba(35,24,17,.82),rgba(35,24,17,.25)),url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85") center/cover;min-height:620px;display:flex;align-items:center;color:white}
+    .hero-content{max-width:650px;padding:90px 0}.eyebrow{color:#e6c49c;text-transform:uppercase;letter-spacing:3px;font-size:.76rem;font-weight:700}.hero h1{font:800 clamp(2.8rem,6vw,5.2rem)/1.08 "Playfair Display",serif;margin:18px 0}.hero p{font-size:1.1rem;color:#f1e8df;max-width:540px;margin-bottom:30px}.hero .btn{background:#d1a879;border-color:#d1a879;color:#2d211a}.hero .btn-outline{color:white;border-color:#fff;background:transparent;margin-left:10px}
+    section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.section-head .eyebrow{color:#a8794e}.section-head h2{font:700 clamp(2rem,4vw,3rem)/1.2 "Playfair Display",serif;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.intro-photo{min-height:430px;border-radius:22px;background:url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85") center/cover}.intro-copy h2{font:700 2.5rem/1.2 "Playfair Display",serif;margin:8px 0 18px}.intro-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.check{font-weight:700;color:var(--coffee)}.check:before{content:"✓";color:#b17b49;margin-right:9px}
+    .products{background:var(--cream)}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.product-card{background:white;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:.25s}.product-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #3b281411}.product-img{height:230px;background-size:cover;background-position:center}.product-info{padding:22px}.tag{display:inline-block;background:#f3e6d6;color:#80542f;border-radius:30px;padding:5px 11px;font-size:.72rem;font-weight:700}.product-info h3{font:700 1.45rem "Playfair Display",serif;margin:12px 0 5px}.product-info p{color:var(--muted);font-size:.92rem;min-height:52px}.price{font-weight:800;color:var(--coffee);margin:15px 0}.product-info .btn{width:100%;padding:10px}
+    .promo-wrap{background:var(--coffee);color:white;border-radius:26px;padding:52px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;overflow:hidden}.promo-wrap h2{font:700 clamp(2rem,4vw,3.1rem)/1.15 "Playfair Display",serif;margin:10px 0}.promo-wrap p{color:#e9d9c8}.promo-stamp{border:2px dashed #d8b58d;border-radius:50%;width:190px;height:190px;display:grid;place-items:center;text-align:center;margin:auto;color:#f1d4ad;font:700 1.3rem "Playfair Display",serif;transform:rotate(9deg)}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story-img{height:410px;border-radius:22px;background:url("https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1100&q=85") center/cover}.story h2{font:700 2.5rem/1.2 "Playfair Display",serif}.story p{color:var(--muted)}.quote{background:var(--cream);padding:24px;border-left:4px solid var(--tan);border-radius:0 12px 12px 0;margin-top:25px;font-style:italic}
+    .contact{background:var(--cream)}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px}.contact-info h3{font:700 1.8rem "Playfair Display",serif}.contact-info p{color:var(--muted)}.contact-item{margin:18px 0}.contact-item strong{display:block;color:var(--coffee)}form{background:white;padding:30px;border-radius:18px;border:1px solid var(--line)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:16px;background:#fffdf9}textarea{min-height:125px;resize:vertical}form .btn{width:100%}
+    footer{background:#251b15;color:#e8ddd2;padding:35px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-brand{font:700 1.6rem "Playfair Display",serif}.footer-links{display:flex;gap:20px;font-size:.9rem}.copyright{font-size:.8rem;color:#b7a99b;margin-top:18px}
+    @media(max-width:800px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#fffdf9;padding:22px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.show{display:flex}.menu-btn{display:block}.nav>.btn{display:none}.intro-grid,.story,.contact-grid,.promo-wrap{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr 1fr}.promo-stamp{width:145px;height:145px}.hero{min-height:560px}.footer-row{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){section{padding:65px 0}.product-grid{grid-template-columns:1fr}.hero .btn-outline{margin:12px 0 0}.hero-content{padding:70px 0}.intro-photo,.story-img{min-height:300px;height:300px}.checks,.form-row{grid-template-columns:1fr}.promo-wrap{padding:32px 24px}.footer-links{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">Borneo<span>Brew.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#produk">Produk</a><a href="#promo">Promo</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn" href="#produk">Jelajahi Kopi</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="eyebrow">Rasa lokal • Cerita Borneo</div>
+      <h1>Secangkir Kopi,<br>Sehangat Borneo.</h1>
+      <p>Temukan pengalaman kopi lokal dengan karakter dan cerita khas Kalimantan. Pilih varian favoritmu dan pesan dengan mudah.</p>
+      <a class="btn" href="#produk">Lihat Produk</a>
+      <a class="btn btn-outline" href="#tentang">Cerita Kami</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container intro-grid">
+      <div class="intro-photo" role="img" aria-label="Suasana penyajian kopi"></div>
+      <div class="intro-copy">
+        <div class="eyebrow">Kenalan dengan BorneoBrew</div>
+        <h2>Kopi lokal dengan karakter istimewa.</h2>
+        <p>BorneoBrew hadir sebagai etalase digital untuk memperkenalkan pilihan kopi lokal, informasi produk, dan penawaran menarik. Kami ingin membuat proses mengenal dan memesan kopi terasa sederhana.</p>
+        <div class="checks"><div class="check">Pilihan varian kopi</div><div class="check">Informasi produk jelas</div><div class="check">Pemesanan praktis</div><div class="check">Nuansa lokal Borneo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="produk">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Pilihan untukmu</div><h2>Jelajahi Produk Kami</h2><p>Temukan varian yang cocok untuk menemani aktivitas dan waktu santaimu.</p></div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85')"></div>
+          <div class="product-info"><span class="tag">Favorit</span><h3>Borneo House Blend</h3><p>Racikan kopi untuk dinikmati kapan saja, dengan karakter rasa yang seimbang.</p><div class="price">Harga: hubungi kami</div><a class="btn order-btn" href="#kontak" data-product="Borneo House Blend">Pesan Produk</a></div>
+        </article>
+        <article class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=900&q=85')"></div>
+          <div class="product-info"><span class="tag">Kopi pilihan</span><h3>Robusta Nusantara</h3><p>Varian robusta untuk penikmat kopi dengan cita rasa yang tegas.</p><div class="price">Harga: hubungi kami</div><a class="btn order-btn" href="#kontak" data-product="Robusta Nusantara">Pesan Produk</a></div>
+        </article>
+        <article class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85')"></div>
+          <div class="product-info"><span class="tag">Teman santai</span><h3>Arabika Selection</h3><p>Alternatif pilihan untuk menikmati seduhan kopi dengan cara favoritmu.</p><div class="price">Harga: hubungi kami</div><a class="btn order-btn" href="#kontak" data-product="Arabika Selection">Pesan Produk</a></div>
+        </article>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:22px">Catatan: nama varian di atas adalah contoh konsep. Sesuaikan dengan produk, ukuran kemasan, deskripsi, dan harga asli usaha.</p>
+    </div>
+  </section>
+
+  <section id="promo">
+    <div class="container promo-wrap">
+      <div><div class="eyebrow">Penawaran spesial</div><h2>Ada kabar baik untuk pecinta kopi!</h2><p>Bagian ini dapat digunakan untuk menampilkan promo bulanan, paket hemat, atau diskon pembelian dalam jumlah tertentu.</p><a class="btn" href="#kontak" style="background:#d1a879;border-color:#d1a879;color:#2d211a">Tanyakan Promo</a></div>
+      <div class="promo-stamp">PROMO<br>BULAN INI<br><small style="font:500 .7rem 'DM Sans'">Info segera</small></div>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="container story">
+      <div class="story-img" role="img" aria-label="Biji kopi dan proses penyeduhan"></div>
+      <div><div class="eyebrow">Cerita di balik seduhan</div><h2>Mengangkat kopi lokal, merayakan cerita daerah.</h2><p>BorneoBrew merupakan konsep usaha promosi produk kopi lokal. Melalui website ini, pengunjung dapat mengenal profil usaha, asal biji kopi, proses produksi, serta pilihan produk yang tersedia.</p><p>Setiap cerita tentang bahan baku dan proses produksi dapat ditambahkan di sini agar pelanggan semakin mengenal produk dan usaha.</p><div class="quote">“Kopi bukan sekadar minuman. Ada cerita, proses, dan kebersamaan dalam setiap seduhan.”</div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Kami siap membantu</div><h2>Hubungi BorneoBrew</h2><p>Isi formulir berikut untuk bertanya atau melakukan pemesanan melalui WhatsApp.</p></div>
+      <div class="contact-grid">
+        <div class="contact-info"><h3>Mari ngobrol soal kopi.</h3><p>Silakan hubungi kami untuk informasi varian, ukuran kemasan, harga, ketersediaan, dan kerja sama pemasokan.</p><div class="contact-item"><strong>WhatsApp</strong><span>Nomor WhatsApp usaha (perlu diisi)</span></div><div class="contact-item"><strong>Email</strong><span>Email usaha (perlu diisi)</span></div><div class="contact-item"><strong>Media sosial</strong><span>Instagram • Facebook (tambahkan tautan akun)</span></div></div>
+        <form id="orderForm">
+          <div class="form-row"><div><label for="name">Nama</label><input id="name" name="name" required placeholder="Nama lengkap"></div><div><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" required placeholder="08xxxxxxxxxx"></div></div>
+          <label for="email">Email (opsional)</label><input id="email" name="email" type="email" placeholder="nama@email.com">
+          <label for="message">Pesan / Produk yang dipesan</label><textarea id="message" name="message" required placeholder="Tuliskan produk, jumlah, atau pertanyaanmu..."></textarea>
+          <button class="btn" type="submit">Kirim Pesan via WhatsApp</button>
+          <p style="font-size:.78rem;color:var(--muted);margin:12px 0 0">Formulir akan membuka WhatsApp. Nomor tujuan perlu diatur pada kode website sebelum dipublikasikan.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-row"><div class="footer-brand">BorneoBrew.</div><div class="footer-links"><a href="#home">Home</a><a href="#produk">Produk</a><a href="#promo">Promo</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></div></div>
+    <div class="copyright">© 2026 BorneoBrew. Website promosi kopi lokal.</div>
+  </div>
+</footer>
+<script>
+  // GANTI nomor di bawah dengan nomor WhatsApp usaha, gunakan kode negara 62 tanpa tanda +.
+  const WHATSAPP_NUMBER = "6281234567890"; // contoh sementara — WAJIB diganti sebelum online
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => navLinks.classList.toggle("show"));
+  navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("show")));
+  document.querySelectorAll(".order-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.getElementById("message").value = "Saya ingin memesan: " + btn.dataset.product;
+  }));
+  document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const text = `Halo BorneoBrew, saya ${name}. Nomor WhatsApp: ${phone}. Email: ${email || "-"}.\nPesan: ${message}`;
+    if (WHATSAPP_NUMBER === "6281234567890") {
+      alert("Silakan ganti nomor WhatsApp contoh pada bagian WHATSAPP_NUMBER di file index.html sebelum menggunakan formulir.");
+      return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+  });
+</script>
+</body>
+</html>
